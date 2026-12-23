@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예약 문의 — 숲마루 스테이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="stay.css?v=3">
+<link rel="stylesheet" href="fix.css?v=2">
+</head>
+<body class="sub">
+
+<div class="topbar" hidden><span></span></div>
+<header id="top" class="hd">
+  <a class="logo" href="index.html#home">숲마루 스테이</a>
+  <nav class="hd-nav" aria-label="길잡이">
+    <a href="index.html#rooms">ROOMS</a>
+    <a href="index.html#price">PRICE</a>
+    <a href="index.html#enjoy">SPECIAL</a>
+    <a href="index.html#guide">GUIDE</a>
+    <a href="index.html#reviews">REVIEW</a>
+    <a href="index.html#visit">LOCATION</a>
+    <a class="nav-only" data-go="전화" href="#">전화하기</a>
+    <a class="nav-only" data-ig href="#">인스타그램</a>
+  </nav>
+  <a class="btn clay hd-cta" href="contact.html">RESERVATION</a>
+  <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main class="page ask-page">
+    <p class="crumb"><a href="index.html">홈</a> / 예약 문의</p>
+    <h1>예약 문의</h1>
+    <p class="page-lead ask-lead">머무실 집과 날짜를 남겨 주세요. 빈 방을 보고 문자나 전화로 연락드려요. 연락을 받고 입금하셔야 예약이 확정돼요.</p>
+
+    <div class="ask-grid">
+      <form id="ask" class="ask-card" novalidate>
+        <fieldset>
+          <legend>머무실 집</legend>
+          <div class="picks" id="c-rooms">
+            <label><input type="radio" name="객실" value="아직 못 정했어요" checked><span>아직 못 정했어요</span></label>
+          </div>
+        </fieldset>
+        <div class="f3">
+          <label>입실 날짜<input name="입실" type="date"></label>
+          <label>몇 박
+            <select name="박"><option value="1">1박</option><option value="2">2박</option><option value="3">3박</option><option value="4">4박</option><option value="5">5박</option></select>
+          </label>
+          <label>어른<select name="어른"></select></label>
+          <label>아이<select name="아이"></select></label>
+        </div>
+        <fieldset id="c-extra-box">
+          <legend>같이 신청할 것 <small>(오셔서 말씀하셔도 돼요)</small></legend>
+          <div class="picks" id="c-extra"></div>
+        </fieldset>
+        <div class="f2">
+          <label>이름<input name="이름" autocomplete="name" maxlength="30"></label>
+          <label><span>연락처 <b>*</b></span><input name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20" required></label>
+        </div>
+        <label>하고 싶은 말<textarea name="말" rows="4" maxlength="1000" placeholder="예: 저녁 7시쯤 도착해요. 아기 의자 하나 부탁드려요"></textarea></label>
+        <label class="hp" aria-hidden="true">홈페이지<input name="홈페이지" tabindex="-1" autocomplete="off"></label>
+
+        <div class="agree">
+          <label class="chk"><input type="checkbox" name="동의" required><span>개인정보 수집·이용에 동의합니다 <b>*</b></span></label>
+          <details>
+            <summary>무엇을 왜 모으나요?</summary>
+            <dl>
+              <div><dt>모으는 것</dt><dd>이름, 연락처, 객실, 날짜, 인원, 같이 신청한 것, 남긴 말</dd></div>
+              <div><dt>쓰는 곳</dt><dd>빈 방을 알려 드리는 연락과 예약·이용 안내에만 씁니다</dd></div>
+              <div><dt>두는 기간</dt><dd>문의하신 날부터 1년 안에 지웁니다</dd></div>
+            </dl>
+            <p>동의하지 않으셔도 되지만, 그러면 예약 문의를 받을 수 없습니다. <a href="privacy.html">개인정보처리방침 보기</a></p>
+          </details>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn clay full big send" type="submit">예약 문의 남기기</button>
+      </form>
+
+      <aside class="ask-side">
+        <div class="side side-sum">
+          <b>예상 요금</b>
+          <dl class="sum" id="sum"></dl>
+          <p class="sum-msg" id="sum-msg"></p>
+          <p class="note">시안 예시 값이에요.</p>
+        </div>
+        <div class="side side-call">
+          <b>전화가 더 편하세요?</b>
+          <p class="foot-hours"></p>
+          <a class="btn clay full" data-go="전화" href="#">전화 걸기</a>
+          <a class="btn sms full" data-go="문자" href="#">문자 보내기</a>
+          <a class="btn kakao full" data-go="카톡" href="#">카카오톡 문의</a>
+          <a class="btn line full" data-book href="#">바로 예약</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="done" id="done" hidden>
+      <i class="done-ok" aria-hidden="true">✓</i>
+      <h2>예약 문의를 받았어요</h2>
+      <p>빈 방을 보고 남겨 주신 번호로 연락드릴게요. 연락을 받고 입금하셔야 예약이 확정돼요. 급하시면 전화 주세요.</p>
+      <a class="btn ink" href="index.html#guide">이용 안내 보러 가기 →</a>
+    </div>
+</main>
+
+<footer>
+  <div class="f-in">
+    <p class="logo">숲마루 스테이</p>
+    <p class="foot-hours"></p>
+    <p class="f-small">대표 <span data-set="대표">[대표 이름]</span> · 사업자등록번호 <span data-set="사업자번호">[000-00-00000]</span><span class="f-reg"> · 신고번호 <span data-set="신고번호" data-hide=".f-reg">[민박·숙박업 신고번호]</span></span><br><span data-set="주소" data-hide="span">[주소]</span></p>
+    <p class="f-small"><a href="privacy.html">개인정보처리방침</a><a data-ig href="#">인스타그램</a></p>
+  </div>
+</footer>
+
+<div class="quick">
+  <a data-go="전화" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a>
+  <a data-go="문자" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>문자</a>
+  <a data-go="카톡" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6l-1 3.6 4.1-2.7c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-7s-4-7-9-7"/></svg>카톡</a>
+</div>
+
+<script src="객실.js?v=1"></script>
+<script src="site.js?v=1"></script>
+<script src="fields.js?v=2"></script>
+<script src="fix.js?v=7"></script>
+<script src="stay.js?v=1"></script>
+<script>
+const 폼 = document.getElementById('ask'), 오류 = document.getElementById('err'), 시작 = Date.now();
+const 받은 = new URLSearchParams(location.search), 앞서 = 고름읽기();
+let 방고름 = 받은.get('객실') || '', 추가고름 = new Set();
+// 객실·추가 신청은 객실.js 에서 그린다. 사장님이 고치면(fix.js) 다시 그리고, 손님이 고른 것은 그대로 둔다
+function 고를것그리기() {
+  const 칸 = document.getElementById('c-rooms'), 모름 = 칸.lastElementChild, 고른 = 객실찾기(방고름);
+  칸.querySelectorAll('label').forEach(l => { if (l !== 모름) l.remove(); });
+  객실.forEach(c => { const l = 글칸('label'), i = document.createElement('input'), s = 글칸('span', '', c.이름); i.type = 'radio'; i.name = '객실'; i.value = c.이름; s.append(글칸('small', '', 인원글(c))); l.append(i, s); 모름.before(l); i.checked = c === 고른; });
+  if (!고른) 모름.querySelector('input').checked = true;
+  const 가장 = Math.max(2, ...객실.map(x => 값수(x.최대) || 값수(x.기준))), 어른 = 폼.어른.value || Math.min(앞서.인원, 가장), 아이 = 폼.아이.value || 0;
+  폼.어른.textContent = ''; 폼.아이.textContent = '';
+  for (let n = 1; n <= 가장; n++) 폼.어른.add(new Option(n + '명', n));
+  for (let n = 0; n < 가장; n++) 폼.아이.add(new Option(n ? n + '명' : '없음', n));
+  폼.어른.value = Math.min(어른, 가장); 폼.아이.value = Math.min(아이, 가장 - 1);
+  const 더 = document.getElementById('c-extra'); 더.textContent = '';
+  추가.filter(x => x.이름).forEach(x => { const l = 글칸('label'), i = document.createElement('input'), s = 글칸('span', '', x.이름); i.type = 'checkbox'; i.name = '추가'; i.value = x.이름; i.checked = 추가고름.has(x.이름); if (값수(x.값)) s.append(글칸('small', '', 원(값수(x.값)) + '원' + (x.단위 ? ' / ' + x.단위 : ''))); l.append(i, s); 더.append(l); });
+  document.getElementById('c-extra-box').hidden = !더.children.length;
+  셈();
+}
+// 예상 요금: 방값 + 인원 추가까지. 같이 신청한 것은 개수에 따라 달라 따로 적는다
+function 셈() {
+  const 줄 = document.getElementById('sum'), 말 = document.getElementById('sum-msg'), 방 = 객실찾기(폼.객실.value), 인원 = +폼.어른.value + +폼.아이.value;
+  줄.textContent = ''; 말.className = 'sum-msg'; 셈.글 = '';
+  if (!방) { 말.textContent = '집을 고르면 예상 요금이 나와요. 못 정하셨으면 그대로 남기셔도 돼요.'; return; }
+  const v = 묵는값(방, 폼.입실.value, +폼.박.value, 인원);
+  if (!v) { 말.textContent = '날짜를 고르면 그날 값이 나와요.'; return; }
+  if (v.꽉) { 말.textContent = 방.이름 + '은(는) 최대 ' + 방.최대 + '명까지예요. 더 큰 집을 골라 주세요.'; 말.classList.add('warn'); return; }
+  const 넣기 = (k, 값, 꼴) => { const d = 글칸('div', 꼴); d.append(글칸('dt', '', k), 글칸('dd', '', 값)); 줄.append(d); };
+  v.밤.forEach(([d, 값]) => 넣기(날보기(d) + (성수기인가(d) && 성수기있나(방) ? ' · 성수기' : ''), 원(값) + '원'));
+  if (v.넘는) 넣기('인원 추가 ' + v.넘는 + '명 × ' + v.밤.length + '박', 원(v.인원값) + '원');
+  넣기('합계', 원(v.합) + '원', 'tot'); 셈.글 = '예상 ' + 원(v.합) + '원';
+  말.textContent = 추가고름.size ? '같이 신청한 것은 연락드릴 때 더해서 알려 드려요.' : '빈 방이면 이 값으로 안내드려요.';
+}
+폼.입실.min = 날글(new Date()); 폼.입실.value = 앞서.입실; 폼.박.value = 앞서.박;
+고를것그리기(); addEventListener('자료고침', 고를것그리기);
+폼.addEventListener('change', e => {
+  if (e.target.name === '객실') 방고름 = e.target.value;
+  if (e.target.name === '추가') e.target.checked ? 추가고름.add(e.target.value) : 추가고름.delete(e.target.value);
+  셈();
+});
+
+폼.addEventListener('submit', async e => {
+  e.preventDefault(); 오류.textContent = '';
+  const 값 = n => (폼.elements[n]?.value || '').trim();
+  const 번호 = 값('연락처').replace(/\D/g, '');
+  if (번호.length < 9 || 번호.length > 12) { 오류.textContent = '연락처를 다시 확인해 주세요.'; 폼.연락처.focus(); return; }
+  if (!폼.동의.checked) { 오류.textContent = '개인정보 수집·이용에 동의해 주셔야 보낼 수 있어요.'; return; }
+  if (값('홈페이지') || Date.now() - 시작 < 3000) { 보냄(); return; }
+  const 칸 = 설정.문의칸, 몸 = new URLSearchParams(), d = 날읽기(값('입실'));
+  // 문의 칸 이름은 업종마다 같게 쓴다: 공사=객실, 시기=날짜·박·예상 요금, 평수=인원, 지역=같이 신청한 것
+  몸.append(칸.이름, 값('이름')); 몸.append(칸.연락처, 값('연락처'));
+  몸.append(칸.공사, 폼.객실.value);
+  몸.append(칸.시기, [d ? 날보기(d) + ' 입실' : '날짜 미정', 값('박') + '박', 셈.글].filter(Boolean).join(' · '));
+  몸.append(칸.평수, '어른 ' + 값('어른') + '명' + (+값('아이') ? ' · 아이 ' + 값('아이') + '명' : ''));
+  몸.append(칸.지역, [...추가고름].join(', '));
+  몸.append(칸.말, 값('말')); 몸.append(칸.동의, '동의함');
+  const 단추 = 폼.querySelector('.send'); 단추.disabled = true; 단추.textContent = '보내는 중…';
+  try {
+    await 문의보내기(몸);
+    보냄();
+  } catch {
+    오류.textContent = '보내지 못했어요. 잠시 뒤 다시 보내시거나 전화로 연락 주세요.';
+    단추.disabled = false; 단추.textContent = '예약 문의 남기기';
+  }
+});
+function 보냄() { document.querySelector('.ask-grid').hidden = true; document.querySelector('.ask-lead').hidden = true; document.getElementById('done').hidden = false; scrollTo(0, 0); }
+</script>
+</body>
+</html>

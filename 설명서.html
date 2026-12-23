@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>숲마루 스테이 홈페이지 사용 설명서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#fff;--soft:#F6F4F0;--ink:#111110;--sub:#55524D;--mute:#8E8A84;--line:#E7E4DF;--point:#8A6A4B;--pointbg:#F3EEE7;--warn:#9A3412;--warnbg:#FFF4EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:16px;line-height:1.75;letter-spacing:-0.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{text-wrap:balance;letter-spacing:-0.045em}
+p,li{text-wrap:pretty}
+.in{max-width:880px;margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:9px 16px}
+.real .demo{display:none}
+
+/* 맨 위 */
+.top{background:var(--soft);padding:56px 0 40px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--point);letter-spacing:.02em}
+.top h1{font-size:clamp(30px,5.4vw,46px);line-height:1.25;font-weight:800;margin-top:10px}
+.top p.lead{color:var(--sub);margin-top:14px;font-size:16.5px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.key{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;transition:border-color .2s,transform .2s}
+.key:hover{border-color:var(--point);transform:translateY(-2px)}
+.key b{font-size:16px}
+.key span{font-size:13px;color:var(--mute);line-height:1.5}
+.key i{font-style:normal;font-size:13px;font-weight:700;color:var(--point);margin-top:6px}
+.save{font-size:13.5px;color:var(--sub);margin-top:14px}
+
+/* 목차 */
+.toc{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .in{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+.toc .in::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:14px;font-weight:600;color:var(--sub);padding:7px 13px;border-radius:99px;border:1px solid var(--line)}
+.toc a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* 칸 */
+section{padding:64px 0 8px;scroll-margin-top:52px}
+.no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+section h2{font-size:clamp(24px,3.6vw,32px);line-height:1.3;font-weight:800;margin-top:12px}
+section .sum{color:var(--sub);margin-top:8px}
+.box{background:var(--soft);border-radius:18px;padding:22px;margin-top:22px}
+
+/* 흐름 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px;counter-reset:f}
+.flow li{list-style:none;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px}
+.flow li::before{counter-increment:f;content:counter(f);display:block;font-size:12px;font-weight:800;color:var(--point)}
+.flow li b{display:block;font-size:15.5px;margin-top:2px}
+.flow li span{display:block;font-size:13.5px;color:var(--sub);line-height:1.55;margin-top:4px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:6px;height:6px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:translateY(-50%) rotate(45deg)}
+.who{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:8px;background:var(--pointbg);color:var(--point)}
+.who.me{background:#EAF1FF;color:#1D4ED8}
+
+/* 순서 */
+.steps{margin-top:22px;counter-reset:s}
+.steps li{list-style:none;position:relative;padding:0 0 18px 44px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:34px;bottom:4px;width:1.5px;background:var(--line)}
+.steps li>b{display:block}
+.steps li>span{display:block;color:var(--sub);font-size:15px}
+.k{display:inline-block;font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:7px;padding:0 7px;margin:0 2px;line-height:1.7;color:var(--ink)}
+
+/* 두 줄 놓기(설명 + 그림) */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start;margin-top:8px}
+
+/* 폰 그림 */
+.phone{width:260px;margin:22px auto 0;border:9px solid #1d1c1b;border-radius:38px;background:var(--soft);overflow:hidden;box-shadow:0 24px 48px -24px rgba(0,0,0,.35)}
+.phone .bar{height:26px;display:flex;justify-content:center;align-items:center;background:inherit}
+.phone .bar::after{content:"";width:74px;height:18px;border-radius:99px;background:#1d1c1b}
+.scr{padding:10px 12px 16px;font-size:12px;line-height:1.5;min-height:420px}
+.scr .t{font-size:10px;color:var(--mute)}
+.scr h4{font-size:15px;font-weight:800;margin:0 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.card .n{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
+.card .n small{font-weight:400;color:var(--mute);font-size:10px}
+.card .tel{color:var(--sub);font-size:11px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin-top:6px;font-size:11px}
+.card dt{color:var(--mute)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.btns span{display:flex;align-items:center;justify-content:center;height:28px;border-radius:7px;font-weight:700;font-size:11px;border:1px solid var(--line);background:#fff}
+.btns span:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hl{outline:2.5px solid #F59E0B;outline-offset:2px;border-radius:8px}
+.mail{background:#fff;border-radius:12px;padding:12px;border:1px solid var(--line)}
+.mail .from{font-size:10px;color:var(--mute)}
+.mail .sub{font-weight:700;font-size:12.5px;margin-top:2px}
+.mail .who2{color:var(--point);font-weight:700;font-size:10.5px;margin-top:10px}
+.mail .nm{font-size:16px;font-weight:800}
+.mail table{font-size:11px;margin-top:6px;border-collapse:collapse}
+.mail td{padding:1px 10px 1px 0}
+.mail td:first-child{color:var(--mute)}
+.mail .btns{grid-template-columns:auto auto;justify-content:start}
+.mail .btns span{padding:0 12px}
+.form-q{background:#fff;border-radius:10px;padding:10px;margin-bottom:7px;border:1px solid var(--line)}
+.form-q b{display:block;font-size:11.5px}
+.form-q i{display:block;font-style:normal;color:var(--mute);border-bottom:1px solid var(--line);padding:3px 0;font-size:11px}
+.form-q .up{display:inline-block;margin-top:5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:#1a73e8;font-weight:600;font-size:11px}
+.form-head{background:#fff;border-top:6px solid var(--point);border-radius:10px;padding:10px;margin-bottom:7px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.form-head b{font-size:13.5px}
+.share{display:flex;justify-content:space-around;align-items:center;background:#fff;border-top:1px solid var(--line);margin:0 -12px -16px;padding:10px 0;font-size:16px;color:#1a73e8}
+.sheet{background:#fff;border-radius:16px 16px 0 0;margin:14px -12px -16px;padding:10px 12px 14px;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.sheet div{padding:7px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.sheet div:last-child{border:0}
+
+/* 탭(아이폰/안드로이드) */
+.tabs{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px;margin-top:22px}
+.tabs button{padding:8px 18px;border-radius:99px;font-weight:700;font-size:14.5px;color:var(--mute)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+[data-os]{display:none}
+[data-os].on{display:block}
+
+/* 표 */
+.who-does{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.who-does th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:0 12px 8px 0;border-bottom:1.5px solid var(--ink)}
+.who-does td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.who-does td:last-child{white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tag.self{background:var(--pointbg);color:var(--point)}
+.tag.us{background:#EAF1FF;color:#1D4ED8}
+
+/* 알아 두기 */
+.note{display:flex;gap:12px;background:var(--warnbg);color:#4a2a14;border-radius:14px;padding:16px 18px;margin-top:14px;font-size:15px}
+.note::before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;background:var(--warn);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.tip{display:flex;gap:12px;background:var(--pointbg);border-radius:14px;padding:16px 18px;margin-top:14px;font-size:15px}
+.tip::before{content:"팁";flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--point);border-radius:6px;padding:0 6px;height:22px;display:flex;align-items:center;margin-top:2px}
+
+/* 자주 묻는 것 */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1.5px solid var(--ink);margin-top:22px}
+summary{list-style:none;cursor:pointer;padding:17px 34px 17px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:24px;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:28px}
+details p{color:var(--sub);padding:0 0 18px;font-size:15px}
+
+/* 끝 */
+.end{background:var(--ink);color:#fff;margin-top:72px;padding:48px 0 56px}
+.end h2{font-size:24px;font-weight:800}
+.end p{color:#C9C5BF;margin-top:8px}
+.end a.go{display:inline-flex;margin-top:20px;background:#fff;color:var(--ink);font-weight:700;padding:13px 22px;border-radius:99px}
+.end small{display:block;color:#8E8A84;margin-top:28px;font-size:12.5px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:14px;padding:11px 18px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .top{padding:40px 0 32px}
+  .keys{grid-template-columns:1fr}
+  .key{flex-direction:row;align-items:baseline;gap:10px}
+  .key span{flex:1;min-width:0}
+  .key i{margin:0}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow li:nth-child(2)::after{display:none}
+  .pair{grid-template-columns:1fr;gap:0}
+  section{padding-top:52px}
+  .who-does td:last-child{white-space:normal}
+}
+@media print{
+  .toc,.demo,.toast{display:none}
+  section{padding-top:28px;break-inside:avoid}
+  [data-os]{display:block}
+  .tabs{display:none}
+  .end{background:none;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="demo">예시 설명서예요 · 실제로는 사장님 홈페이지 주소가 들어간 설명서를 드려요</div>
+
+<header class="top">
+  <div class="in">
+    <p class="eyebrow" data-v="상호">숲마루 스테이</p>
+    <h1>홈페이지 사용 설명서</h1>
+    <p class="lead">홈페이지는 따로 관리하지 않아도 돌아가요.<br>사장님이 하실 일은 <b>문의 오면 연락하기</b>와 <b>이야기 올리기</b>, 두 가지뿐이에요.</p>
+    <div class="keys">
+      <a class="key" data-link="홈페이지"><b>내 홈페이지</b><span>손님이 보는 화면</span><i>열기 →</i></a>
+      <a class="key" data-link="견적함"><b>예약함</b><span>들어온 문의 모아 보기</span><i>열기 →</i></a>
+      <a class="key" data-link="견적함"><b>이야기 올리기</b><span>예약함 안 [이야기·후기]</span><i>열기 →</i></a>
+    </div>
+    <p class="save">이 설명서 주소는 즐겨찾기나 메모에 꼭 저장해 두세요.<br>위 세 버튼만 있으면 다 할 수 있어요.</p>
+  </div>
+</header>
+
+<nav class="toc"><div class="in">
+  <a href="#flow">한눈에</a><a href="#inquiry">문의 받기</a><a href="#home">비밀번호·홈 화면</a><a href="#case">이야기 올리기</a><a href="#edit">이야기 고치기</a><a href="#fix">홈페이지 고치기</a><a href="#change">누가 바꾸나</a><a href="#keep">지켜 주세요</a><a href="#faq">자주 묻는 것</a>
+</div></nav>
+
+<main class="in">
+
+<section id="flow">
+  <span class="no">1</span>
+  <h2>이렇게 돌아가요</h2>
+  <p class="sum">손님이 문의를 보내면 사장님 폰으로 바로 알려 드려요.<br>사장님은 연락만 하시면 돼요.</p>
+  <ol class="flow">
+    <li><b>손님이 문의</b><span>홈페이지 예약 문의 칸에 객실과 날짜, 인원을 적어 보내요</span><em class="who">손님</em></li>
+    <li><b>알림 메일</b><span>몇 초 안에 사장님 메일로 문의 내용이 와요</span><em class="who">저절로</em></li>
+    <li><b>예약함에 쌓임</b><span>지난 문의까지 모두 한곳에 모여요</span><em class="who">저절로</em></li>
+    <li><b>전화·문자</b><span>버튼 하나로 그 손님에게 바로 연락해요</span><em class="who me">사장님</em></li>
+  </ol>
+  <div class="tip"><div>펜션 소식도 같아요.<br>사장님이 폰으로 사진과 내용을 올리면 홈페이지에 바로 새 소식이 떠요.<br>따로 가입하실 곳은 없어요.</div></div>
+</section>
+
+<section id="inquiry">
+  <span class="no">2</span>
+  <h2>문의가 오면</h2>
+  <div class="pair">
+    <div>
+      <ol class="steps">
+        <li><b>알림 메일을 열어요</b><span>제목이 <span class="k">새 예약 — 김○○ 님</span>처럼 와요.<br>메일 안에 이름·연락처·날짜·하고 싶은 말이 다 들어 있어요.</span></li>
+        <li><b>바로 전화하거나</b><span>메일 안의 <span class="k">전화하기</span>를 누르면 그 손님 번호로 전화가 걸려요.</span></li>
+        <li><b>예약함에서 모아 봐요</b><span>메일의 <span class="k">예약함 열기</span> 또는 위 예약함 버튼을 누르면 지금까지 온 문의가 최신순으로 보여요.</span></li>
+        <li><b>전화하기·문자하기</b><span>폰에서는 문의마다 두 버튼이 있어요.<br>문자하기를 누르면 받는 사람에 손님 번호가 들어간 채로 문자 창이 열려요.</span></li>
+      </ol>
+      <div class="tip"><div>메일 앱(지메일·네이버 메일)의 <b>알림을 켜 두세요</b>.<br>문의가 오는 순간 폰이 울려서 다른 업체보다 먼저 연락할 수 있어요.</div></div>
+      <div class="tip"><div>컴퓨터에서 예약함을 열면 왼쪽에 문의 목록, 오른쪽에 자세한 내용이 나와요.<br>컴퓨터에서는 문자가 안 보내져서 전화하기만 보여요.</div></div>
+    </div>
+    <div>
+      <div class="phone"><div class="bar"></div><div class="scr">
+        <div class="mail">
+          <div class="from" data-v-suffix=" 예약함">숲마루 스테이 예약함</div>
+          <div class="sub">새 예약 문의 — 김○○ 님 · 달채</div>
+          <div class="who2" data-v-suffix=" · 새 예약">숲마루 스테이 · 새 예약</div>
+          <div class="nm">김○○ 님</div>
+          <table><tr><td>연락처</td><td>010-0000-0000</td></tr><tr><td>객실</td><td>달채</td></tr><tr><td>날짜·요금</td><td>1월 9일 (토) 입실 · 1박 · 예상 240,000원</td></tr><tr><td>인원</td><td>어른 2명</td></tr></table>
+          <div class="btns"><span class="hl">전화하기</span><span>예약함 열기</span></div>
+        </div>
+        <p class="t" style="text-align:center;margin:10px 0 8px">↓ 예약함</p>
+        <div class="card">
+          <div class="n">김○○ <small>오늘 09:37</small></div>
+          <div class="tel">010-0000-0000</div>
+          <dl><dt>객실</dt><dd>달채</dd><dt>날짜·요금</dt><dd>1월 9일 (토) 입실 · 1박</dd></dl>
+          <div class="btns"><span>전화하기</span><span>문자하기</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="home">
+  <span class="no">3</span>
+  <h2>비밀번호 정하고 홈 화면에 넣기</h2>
+  <p class="sum">한 번만 해 두면 앱처럼 아이콘을 눌러 바로 열 수 있어요.<br>처음 한 번 비밀번호를 정하면 그다음부터는 바로 열려요.</p>
+  <ol class="steps">
+    <li><b>예약함을 열고 <span class="k">처음이거나 잊었어요</span>를 눌러요</b><span>사장님 메일로 여섯 자리 번호가 가요.<br>안 보이면 스팸함도 봐 주세요.</span></li>
+    <li><b>번호와 쓸 비밀번호를 넣어요</b><span>비밀번호는 6자 이상이에요.<br>번호는 10분 안에 넣어 주세요.</span></li>
+    <li><b><span class="k">정하고 들어가기</span>를 눌러요</b><span>이 폰에서는 다음부터 비밀번호를 묻지 않아요.<br>다른 폰이나 컴퓨터에서는 비밀번호만 넣으면 돼요.</span></li>
+  </ol>
+  <div class="note"><div><b>비밀번호는 사장님이 관리해 주세요.</b><br>저희도 비밀번호를 볼 수 없어요.<br>잊었을 때는 같은 방법으로 새로 정하면 돼요.</div></div>
+  <div class="tabs" role="tablist"><button class="on" data-tab="아이폰">아이폰</button><button data-tab="안드로이드">안드로이드 (갤럭시 등)</button></div>
+  <div class="pair">
+    <div>
+      <ol class="steps on" data-os="아이폰">
+        <li><b>사파리로 예약함을 열어요</b><span>위 <span class="k">예약함</span> 버튼을 누르거나 메일의 예약함 열기를 눌러요.<br>처음이면 위 방법으로 비밀번호를 정해요.</span></li>
+        <li><b>아래 가운데 공유 버튼을 눌러요</b><span>네모에서 위로 화살표가 나온 모양이에요.</span></li>
+        <li><b><span class="k">홈 화면에 추가</span>를 눌러요</b><span>안 보이면 목록을 조금 위로 밀어 보세요.</span></li>
+        <li><b>오른쪽 위 <span class="k">추가</span></b><span>홈 화면에 예약함 아이콘이 생겨요.<br>아이콘으로 처음 열 때 비밀번호를 한 번 더 물을 수 있어요.</span></li>
+      </ol>
+      <ol class="steps" data-os="안드로이드">
+        <li><b>크롬으로 예약함을 열어요</b><span>위 <span class="k">예약함</span> 버튼을 누르거나 메일의 예약함 열기를 눌러요.<br>처음이면 위 방법으로 비밀번호를 정해요.</span></li>
+        <li><b>오른쪽 위 <span class="k">⋮</span>를 눌러요</b><span>점 세 개가 세로로 있는 버튼예요.</span></li>
+        <li><b><span class="k">홈 화면에 추가</span>를 눌러요</b><span>삼성 인터넷이면 아래 <span class="k">≡</span> → 현재 페이지 추가 → 홈 화면이에요.</span></li>
+        <li><b><span class="k">추가</span>를 눌러요</b><span>홈 화면에 예약함 아이콘이 생겨요.<br>아이콘으로 처음 열 때 비밀번호를 한 번 더 물을 수 있어요.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="phone" data-os="아이폰"><div class="bar"></div><div class="scr">
+        <p class="t">사장님 전용 화면</p><h4 data-v-suffix=" 예약함">숲마루 스테이 예약함</h4>
+        <div class="card"><div class="n">김○○ <small>오늘 09:37</small></div><div class="tel">010-0000-0000</div></div>
+        <div class="sheet"><div>복사</div><div>읽기 목록에 추가</div><div class="hl">홈 화면에 추가 ⊞</div><div>즐겨찾기 추가</div></div>
+      </div></div>
+      <div class="phone" data-os="안드로이드"><div class="bar"></div><div class="scr">
+        <p class="t">사장님 전용 화면</p><h4 data-v-suffix=" 예약함">숲마루 스테이 예약함</h4>
+        <div class="card"><div class="n">김○○ <small>오늘 09:37</small></div><div class="tel">010-0000-0000</div></div>
+        <div class="sheet"><div>새 탭</div><div>북마크</div><div class="hl">홈 화면에 추가</div><div>데스크톱 사이트</div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="case">
+  <span class="no">4</span>
+  <h2>이야기 올리기</h2>
+  <p class="sum">계절 소식, 할인, 새로 꾸민 곳을 올려 주세요.<br>손님 얼굴이 나오는 사진은 꼭 허락을 받고 올려요.<br>첫 화면에 최근 세 개가 보여요.</p>
+  <div class="pair">
+    <div>
+      <ol class="steps">
+        <li><b>예약함에서 <span class="k">이야기·후기</span>를 눌러요</b><span><span class="k">＋ 이야기 올리기</span>를 누르면 적는 칸이 나와요.</span></li>
+        <li><b>칸을 채워요</b><span>제목(예: 계곡 물놀이, 이번 주부터 돼요), 종류(계절 소식·할인·새 단장·쉬는 날)를 골라요.<br>내용, 언제까지인지, 어느 객실인지도 적어요.</span></li>
+        <li><b>사진을 올려요</b><span>사진 10장까지, <b>첫 장이 대표 사진</b>이 돼요.</span></li>
+        <li><b><span class="k">홈페이지에 올리기</span>를 눌러요</b><span>홈페이지에 바로 나와요.<br>새로 올린 것이 맨 앞에 와요.</span></li>
+        <li><b>받은 후기도 여기서 올려요</b><span>같은 화면 아래 <span class="k">＋ 후기 올리기</span>예요.<br>네이버·숨고 같은 곳에서 실제로 받은 후기만 옮겨 적어 주세요.<br>손님 이름은 첫 글자만 보여요.</span></li>
+      </ol>
+      <div class="tip"><div>사진은 <b>창가 자연광에서</b> 찍으면 가장 예뻐요.<br>손님 얼굴이 보이는 사진은 빼 주세요.</div></div>
+      <div class="tip"><div>모르는 칸은 비워도 돼요.<br>빈 칸은 홈페이지에서 저절로 안 보여요.</div></div>
+    </div>
+    <div>
+      <div class="phone"><div class="bar"></div><div class="scr">
+        <div class="form-head"><b data-v-suffix=" 소식 올리기">숲마루 스테이 소식 올리기</b></div>
+        <div class="form-q"><b>제목</b><i>계곡 물놀이, 이번 주부터 돼요</i></div>
+        <div class="form-q"><b>종류</b><i>계절 소식</i></div>
+        <div class="form-q"><b>내용</b><i>장마가 끝나 물이 맑아졌어요</i></div>
+        <div class="form-q"><b>사진 (여러 장 가능, 첫 장이 대표 사진)</b><span class="up hl">＋ 사진</span></div>
+        <div class="form-q"><b>언제까지</b><i>7월 – 8월</i></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="edit">
+  <span class="no">5</span>
+  <h2>이야기 고치기·내리기</h2>
+  <p class="sum">올린 이야기는 예약함의 [이야기·후기]에 모여 있어요.</p>
+  <ol class="steps">
+    <li><b>예약함에서 <span class="k">이야기·후기</span>를 눌러요</b><span>지금까지 올린 것이 차례로 보여요.</span></li>
+    <li><b>고치려면 <span class="k">고치기</span></b><span>글과 사진을 바꾸고 <span class="k">고친 대로 올리기</span>를 누르면 끝이에요.<br>사진은 <span class="k">대표로</span>를 누르면 맨 앞으로 와요.</span></li>
+    <li><b>내리려면 <span class="k">지우기</span></b><span>홈페이지에서 바로 사라져요.<br>지운 것은 되살릴 수 없어요.</span></li>
+  </ol>
+</section>
+
+<section id="fix">
+  <span class="no">6</span>
+  <h2>홈페이지 고치기</h2>
+  <p class="sum">전화번호, 글, 사진을 폰에서 바로 바꿀 수 있어요.<br>안 쓰는 칸은 숨길 수 있고요.</p>
+  <ol class="steps">
+    <li><b>예약함을 열고 <span class="k">홈페이지 고치기</span>를 눌러요</b><span>화면 위쪽에 있어요.<br>예약함에 들어가면 보여요.</span></li>
+    <li><b>고칠 칸을 눌러요</b><span>지금 들어 있는 글과 사진이 나와요.<br>글은 바로 고치고, 사진은 <span class="k">사진 바꾸기</span>를 눌러 폰에서 골라요.</span></li>
+    <li><b>안 쓰는 칸은 <span class="k">보임</span>을 눌러 숨겨요</b><span>내용은 지워지지 않아요.<br>다시 누르면 그대로 나와요.</span></li>
+    <li><b><span class="k">저장</span>을 눌러요</b><span>홈페이지를 새로 열면 바뀌어 있어요.<br>저장을 안 누르면 바뀌지 않아요.</span></li>
+  </ol>
+  <div class="tip"><div>잘못 고쳤으면 그 칸의 <b>처음 글로</b>·<b>처음 사진으로</b>를 누르고 저장하세요.<br>홈페이지를 처음 만든 때로 돌아가요.</div></div>
+</section>
+
+<section id="change">
+  <span class="no">7</span>
+  <h2>누가 바꾸나</h2>
+  <table class="who-does">
+    <thead><tr><th>바꿀 것</th><th>누가</th></tr></thead>
+    <tbody>
+      <tr><td>이야기 올리기·고치기·내리기</td><td><span class="tag self">사장님이 직접</span></td></tr>
+      <tr><td>지난 문의 지우기</td><td><span class="tag self">사장님이 직접</span></td></tr>
+      <tr><td>전화번호·카카오톡·주소·예약 링크·입금 계좌</td><td><span class="tag self">사장님이 직접</span></td></tr>
+      <tr><td>객실·요금·성수기 날짜·이용 안내·환불 표</td><td><span class="tag self">사장님이 직접</span></td></tr>
+      <tr><td>사진·소개 문구, 칸 숨기기</td><td><span class="tag self">사장님이 직접</span></td></tr>
+      <tr><td>상호·사업자 정보·색</td><td><span class="tag us">저희에게 말씀</span></td></tr>
+      <tr><td>문의 칸 질문 바꾸기</td><td><span class="tag us">저희에게 말씀</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><div>저희에게 말씀하실 때는 <b>바꿀 곳 화면을 찍어서</b> 보내 주시면 가장 빨라요.</div></div>
+</section>
+
+<section id="keep">
+  <span class="no">8</span>
+  <h2>꼭 지켜 주세요</h2>
+  <div class="note"><div><b>비밀번호는 남에게 알려 주지 마세요.</b><br>아는 사람은 손님 전화번호를 보고 홈페이지를 바꿀 수 있어요.<br>알려졌다 싶으면 예약함 아래 <b>비밀번호 바꾸기</b>를 눌러 주세요.<br>바꾸면 전에 열어 둔 폰은 모두 닫혀요.</div></div>
+  <div class="note"><div><b>손님 개인정보는 1년 안에 지워 주세요.</b><br>홈페이지 개인정보처리방침에 "문의하신 날부터 1년 안에 지운다"고 적혀 있어요.<br>예약함에서 문의마다 있는 <b>이 문의 지우기</b>를 누르면 돼요.</div></div>
+  <div class="note"><div><b>예약함은 사장님만 보세요.</b><br>다른 사람 폰이나 컴퓨터에서 열었으면 다 본 뒤 <b>나가기</b>를 눌러 주세요.<br>알림 메일에도 손님 연락처가 있으니 남에게 전달하지 마세요.</div></div>
+</section>
+
+<section id="faq">
+  <span class="no">9</span>
+  <h2>자주 묻는 것</h2>
+  <details><summary>알림 메일이 안 와요</summary><p>먼저 스팸함을 봐 주세요.<br>메일이 안 와도 문의는 예약함에 모두 쌓여 있어요.<br>그래도 안 오면 저희에게 알려 주세요.</p></details>
+  <details><summary>예약함이 안 열려요</summary><p>비밀번호가 다르다고 나오면 <b>처음이거나 잊었어요</b>를 눌러 새로 정해 주세요.<br>여러 번 틀리면 10분 동안 잠겨요.<br>"연결이 안 됐어요"가 나오면 인터넷을 확인하고 다시 열어 주세요.</p></details>
+  <details><summary>이야기를 올렸는데 홈페이지에 안 보여요</summary><p>홈페이지를 새로고침해 보세요.<br>그래도 안 보이면 [홈페이지 고치기]에서 그 칸이 숨김으로 되어 있는지 봐 주세요.</p></details>
+  <details><summary>사진 순서를 바꾸고 싶어요</summary><p>첫 장이 대표 사진이에요.<br>예약함의 [이야기·후기]에서 <b>고치기</b>를 누르고, 맨 앞에 둘 사진의 <b>대표로</b>를 누르세요.</p></details>
+  <details><summary>문의가 많아져서 누구에게 연락했는지 헷갈려요</summary><p>연락을 마친 문의는 <b>이 문의 지우기</b>로 지우셔도 돼요.<br>같은 내용이 알림 메일에도 남아 있어요.</p></details>
+  <details><summary>홈페이지 사용료가 따로 드나요?</summary><p>예약함과 올리기는 사장님 호스팅 안에서 돌아가서 따로 내는 돈이 없어요.<br>호스팅(카페24)과 도메인 값만 사장님 계정에서 나가요.</p></details>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="in">
+    <h2>막히면 언제든 물어보세요</h2>
+    <p data-v="제작연락">크몽 메시지로 화면을 찍어 보내 주시면 바로 봐 드려요.</p>
+    <a class="go" href="#flow">처음부터 다시 보기 ↑</a>
+    <small><span data-v="상호">숲마루 스테이</span> 홈페이지 사용 설명서</small>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// 주문마다 이 칸들만 바꾼다(주문만들기.py가 채움). 비어 있는 주소는 시안 안내만 띄운다.
+const 설정 = {
+  상호: '숲마루 스테이',
+  홈페이지: 'index.html',
+  견적함: '견적함.html',
+  제작연락: '',
+  시안: true
+};
+
+const $$ = q => document.querySelectorAll(q);
+if (!설정.시안) document.documentElement.classList.add('real');
+document.title = 설정.상호 + ' 홈페이지 사용 설명서';
+$$('[data-v]').forEach(e => { const v = 설정[e.dataset.v]; if (v) e.textContent = v; });
+$$('[data-v-suffix]').forEach(e => { e.textContent = 설정.상호 + e.dataset.vSuffix; });
+
+function 알림(글) {
+  const t = document.getElementById('toast'); t.textContent = 글; t.classList.add('on');
+  clearTimeout(알림.n); 알림.n = setTimeout(() => t.classList.remove('on'), 2600);
+}
+const 이름 = {홈페이지:'홈페이지', 견적함:'예약함'};
+$$('[data-link]').forEach(a => {
+  const v = 설정[a.dataset.link];
+  if (v) { a.href = v; if (/^https?:/.test(v)) { a.target = '_blank'; a.rel = 'noopener'; } }
+  else { a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); 알림('예시 설명서라 비어 있어요. 실제 설명서에서는 사장님 ' + 이름[a.dataset.link] + '가 바로 열려요.'); }); }
+});
+
+// 아이폰/안드로이드 탭 (처음엔 지금 폰에 맞춰 고름)
+function 고르기(os) {
+  $$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === os));
+  $$('[data-os]').forEach(e => e.classList.toggle('on', e.dataset.os === os));
+}
+$$('[data-tab]').forEach(b => b.onclick = () => 고르기(b.dataset.tab));
+고르기(/android/i.test(navigator.userAgent) ? '안드로이드' : '아이폰');
+
+// 목차: 보고 있는 칸 표시
+const 목차 = [...$$('.toc a')];
+const 칸들 = 목차.map(a => document.querySelector(a.getAttribute('href')));
+addEventListener('scroll', () => {
+  let i = 칸들.findLastIndex(s => s.getBoundingClientRect().top < 140);
+  if (i === 목차.i) return; 목차.i = i;
+  목차.forEach((a, j) => a.classList.toggle('on', j === i));
+  if (i >= 0) 목차[i].parentElement.scrollTo({left: 목차[i].offsetLeft - 20, behavior:'smooth'});
+}, {passive:true});
+</script>
+</body>
+</html>

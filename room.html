@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>객실 — 숲마루 스테이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="stay.css?v=3">
+<link rel="stylesheet" href="fix.css?v=2">
+</head>
+<body class="sub">
+
+<div class="topbar" hidden><span></span></div>
+<header id="top" class="hd">
+  <a class="logo" href="index.html#home">숲마루 스테이</a>
+  <nav class="hd-nav" aria-label="길잡이">
+    <a href="index.html#rooms">ROOMS</a>
+    <a href="index.html#price">PRICE</a>
+    <a href="index.html#enjoy">SPECIAL</a>
+    <a href="index.html#guide">GUIDE</a>
+    <a href="index.html#reviews">REVIEW</a>
+    <a href="index.html#visit">LOCATION</a>
+    <a class="nav-only" data-go="전화" href="#">전화하기</a>
+    <a class="nav-only" data-ig href="#">인스타그램</a>
+  </nav>
+  <a class="btn clay hd-cta" href="contact.html">RESERVATION</a>
+  <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="rm"></main>
+
+<footer>
+  <div class="f-in">
+    <p class="logo">숲마루 스테이</p>
+    <p class="foot-hours"></p>
+    <p class="f-small">대표 <span data-set="대표">[대표 이름]</span> · 사업자등록번호 <span data-set="사업자번호">[000-00-00000]</span><span class="f-reg"> · 신고번호 <span data-set="신고번호" data-hide=".f-reg">[민박·숙박업 신고번호]</span></span><br><span data-set="주소" data-hide="span">[주소]</span></p>
+    <p class="f-small"><a href="privacy.html">개인정보처리방침</a><a data-ig href="#">인스타그램</a></p>
+  </div>
+</footer>
+
+<div class="quick">
+  <a data-go="전화" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a>
+  <a data-go="문자" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>문자</a>
+  <a data-go="카톡" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6l-1 3.6 4.1-2.7c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-7s-4-7-9-7"/></svg>카톡</a>
+  <a class="q-main" id="q-ask" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>예약 문의</a>
+</div>
+
+<script src="객실.js?v=1"></script>
+<script src="cases.js?v=1"></script>
+<script src="site.js?v=1"></script>
+<script src="fields.js?v=2"></script>
+<script src="fix.js?v=7"></script>
+<script src="stay.js?v=1"></script>
+<script>
+const 찾는 = new URLSearchParams(location.search).get('id') || '', 자리 = document.getElementById('rm');
+function 그리기() {
+  const 방 = 객실찾기(찾는); 자리.textContent = '';
+  if (!방) {
+    const s = 만들기('section', 'page none'); s.append(만들기('h1', '', '찾는 객실이 없습니다'), 만들기('p', '', '이름이 바뀌었거나 지금은 받지 않는 객실입니다.'));
+    const a = 만들기('a', 'btn ink', '객실 전체 보기 →'); a.href = 'index.html#rooms'; s.append(a); 자리.append(s); return;
+  }
+  document.title = 방.이름 + ' — ' + 설정.상호;
+  document.getElementById('q-ask').href = 'contact.html?객실=' + encodeURIComponent(방.이름);
+  const s = 만들기('section', 'page'), 길 = 만들기('p', 'crumb'), 홈 = 만들기('a', '', '객실'); 홈.href = 'index.html#rooms'; 길.append(홈, ' / ' + 방.이름);
+  const 머리 = 만들기('div'); 머리.append(길, 만들기('p', 'room-kind', 방.꼴), 만들기('h1', '', 방.이름)); 머리.querySelector('.room-kind').style.marginTop = '18px';
+  // 사진: 누르면 크게
+  const 사진 = 방사진(방), 모음 = 만들기('div', 'gal n' + Math.min(3, 사진.length));
+  사진.forEach((주소, i) => { const b = 만들기('button', 'ph'); b.type = 'button'; b.setAttribute('aria-label', 방.이름 + ' 사진 ' + (i + 1) + ' 크게 보기'); b.append(그림(주소, 방.이름 + ' 사진 ' + (i + 1), i === 0)); b.addEventListener('click', () => 크게(사진, i, 방.이름)); 모음.append(b); });
+  // 왼쪽: 글·갖춘 것·요금
+  const 몸 = 만들기('div', 'rm'), 왼 = 만들기('div');
+  왼.append(만들기('p', 'rm-one', 방.한줄), 만들기('p', 'rm-d', 방.설명));
+  const 표 = 만들기('dl', 'spec');
+  [['넓이', 방.평], ['인원', 인원글(방)], ['침대', 방.침대], ['욕실', 방.욕실], ['입실·퇴실', 입퇴실.입실 + ' · ' + 입퇴실.퇴실]].filter(x => x[1]).forEach(([k, v]) => { const d = 만들기('div'); d.append(만들기('dt', '', k), 만들기('dd', '', v)); 표.append(d); });
+  왼.append(표);
+  const 것들 = String(방.있는것 || '').split('\n').map(x => x.trim()).filter(Boolean);
+  if (것들.length) { const ul = 만들기('ul', 'has'); 것들.forEach(x => ul.append(만들기('li', '', x))); 왼.append(만들기('h2', '', '갖춘 것'), ul); }
+  const 값표 = 만들기('table', 'ptable'), 머리줄 = 만들기('tr'); 머리줄.append(만들기('th', '', ''), ...요금칸.map(x => 만들기('th', '', x)));
+  const 줄들 = [['평소', 방.값.map(값수)]]; if (성수기있나(방)) 줄들.push(['성수기', 방.성수기값.map((v, k) => 값수(v) || 값수(방.값[k]))]);
+  const thead = 만들기('thead'), tbody = 만들기('tbody'); thead.append(머리줄);
+  줄들.forEach(([이름, 값들]) => { const tr = 만들기('tr'), th = 만들기('th'); th.scope = 'row'; th.append(만들기('b', '', 이름)); if (이름 === '성수기') th.append(만들기('span', '', 성수기.시작 + ' – ' + 성수기.끝)); tr.append(th, ...값들.map(v => 만들기('td', '', v ? 원(v) + '원' : '–'))); tbody.append(tr); });
+  값표.append(thead, tbody); 왼.append(만들기('h2', '', '1박 요금'), 값표);
+  if (값수(인원추가.값) && 값수(방.최대) > 값수(방.기준)) 왼.append(만들기('p', 'note', '인원 추가 1명 · 1박 ' + 원(값수(인원추가.값)) + '원. ' + (인원추가.글 || '')));
+  // 오른쪽: 날짜 고르면 값
+  const 칸 = 만들기('aside', 'book'), 부터 = 만들기('p', 'book-from'); if (isFinite(가장싼(방))) 부터.append('1박', 만들기('b', '', 만(가장싼(방))), '부터');
+  const 폼 = document.createElement('form');
+  const 넣기 = (글, el) => { const l = 만들기('label'); l.append(만들기('span', '', 글), el); 폼.append(l); return el; };
+  const 날 = 넣기('입실 날짜', Object.assign(document.createElement('input'), {type: 'date', name: '입실'}));
+  const 박 = 넣기('몇 박', Object.assign(document.createElement('select'), {name: '박'})); [1, 2, 3, 4, 5].forEach(n => 박.add(new Option(n + '박', n)));
+  넣기('인원', Object.assign(document.createElement('select'), {name: '인원'}));
+  고름채우기(폼);
+  const 셈칸 = 만들기('dl', 'sum'), 말 = 만들기('p', 'sum-msg'), 묻기 = 만들기('a', 'btn clay full', '이 집으로 예약 문의');
+  function 셈() {
+    고름쓰기(폼); const g = 고름읽기(), v = 묵는값(방, g.입실, g.박, g.인원); 셈칸.textContent = ''; 말.className = 'sum-msg';
+    묻기.href = 'contact.html?객실=' + encodeURIComponent(방.이름);
+    if (!v) { 말.textContent = '날짜를 고르면 그날 값이 나와요.'; return; }
+    if (v.꽉) { 말.textContent = '이 집은 최대 ' + 방.최대 + '명까지예요. 더 큰 집을 봐 주세요.'; 말.classList.add('warn'); return; }
+    v.밤.forEach(([d, 값]) => { const r = 만들기('div'); r.append(만들기('dt', '', 날보기(d) + (성수기인가(d) && 성수기있나(방) ? ' · 성수기' : '')), 만들기('dd', '', 원(값) + '원')); 셈칸.append(r); });
+    if (v.넘는) { const r = 만들기('div'); r.append(만들기('dt', '', '인원 추가 ' + v.넘는 + '명 × ' + v.밤.length + '박'), 만들기('dd', '', 원(v.인원값) + '원')); 셈칸.append(r); }
+    const 합 = 만들기('div', 'tot'); 합.append(만들기('dt', '', '합계'), 만들기('dd', '', 원(v.합) + '원')); 셈칸.append(합);
+    말.textContent = '바비큐·불멍 같은 것은 예약 문의에서 고르세요.';
+  }
+  폼.addEventListener('change', 셈); 폼.addEventListener('submit', e => e.preventDefault());
+  칸.append(부터, 폼, 셈칸, 말, 묻기, 만들기('p', 'book-small', '빈 방을 보고 연락드려요. 연락을 받으셔야 확정돼요.')); 셈();
+  몸.append(왼, 칸);
+  // 다른 객실
+  const 남 = 객실.filter(x => x !== 방), 다른 = 만들기('div', 'others');
+  if (남.length) {
+    const 목록 = 만들기('div', 'others-list');
+    남.slice(0, 3).forEach(x => { const a = 만들기('a', 'ot'), ph = 만들기('div', 'ph'); a.href = 'room.html?id=' + encodeURIComponent(x.키 || x.이름); if (x.사진) ph.append(그림(x.사진, x.이름)); a.append(ph, 만들기('b', '', x.이름), 만들기('span', '', x.꼴 + ' · ' + 인원글(x))); 목록.append(a); });
+    다른.append(만들기('h2', '', '다른 집도 보세요'), 목록);
+  }
+  s.append(머리, 모음, 몸, 다른); 자리.append(s);
+}
+// 사진 크게 보기
+function 크게(사진, 처음, 이름) {
+  let i = 처음; const 판 = 만들기('div', 'zoom'), img = document.createElement('img'), 글 = 만들기('p', 'z-c');
+  const 단추 = (꼴, 글자, 말, 일) => { const b = 만들기('button', 꼴, 글자); b.type = 'button'; b.setAttribute('aria-label', 말); b.addEventListener('click', e => { e.stopPropagation(); 일(); }); return b; };
+  const 보기 = () => { img.src = 사진[i]; img.alt = 이름 + ' 사진 ' + (i + 1); 글.textContent = (i + 1) + ' / ' + 사진.length; };
+  const 닫기 = () => { 판.remove(); removeEventListener('keydown', 키); }, 옮기기 = n => { i = (i + n + 사진.length) % 사진.length; 보기(); };
+  const 키 = e => { if (e.key === 'Escape') 닫기(); if (e.key === 'ArrowLeft') 옮기기(-1); if (e.key === 'ArrowRight') 옮기기(1); };
+  판.setAttribute('role', 'dialog'); 판.setAttribute('aria-label', 이름 + ' 사진'); 판.addEventListener('click', 닫기); addEventListener('keydown', 키);
+  판.append(img, 글, 단추('z-x', '×', '닫기', 닫기)); if (사진.length > 1) 판.append(단추('z-p', '‹', '앞 사진', () => 옮기기(-1)), 단추('z-n', '›', '다음 사진', () => 옮기기(1)));
+  보기(); document.body.append(판); 판.querySelector('.z-x').focus();
+}
+그리기(); addEventListener('자료고침', 그리기);
+</script>
+</body>
+</html>
