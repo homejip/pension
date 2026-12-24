@@ -108,3 +108,6 @@ function 정보채우기() {
     addEventListener('scroll', 맞추기, {passive: true}); 맞추기();
   }
 }
+
+// 갤러리 아래 메뉴의 '영상': 영상이 있을 때만 보인다(객실.js 의 영상)
+document.querySelectorAll('[data-vid]').forEach(a => { a.hidden = !(typeof 영상 !== 'undefined' && 영상.some(x => x.파일)); });

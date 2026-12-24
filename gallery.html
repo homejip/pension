@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갤러리 — 숲마루 스테이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="stay.css?v=4">
+<link rel="stylesheet" href="fix.css?v=2">
+</head>
+<body class="sub">
+
+<div class="topbar" hidden><span></span></div>
+<header id="top" class="hd">
+  <a class="logo" href="index.html#home">숲마루 스테이</a>
+  <nav class="hd-nav" aria-label="길잡이">
+    <a href="index.html#rooms">ROOMS</a>
+    <a href="index.html#price">PRICE</a>
+    <a href="index.html#enjoy">SPECIAL</a>
+    <div class="nav-drop"><a href="gallery.html">GALLERY</a><div class="drop"><a href="gallery.html?c=view">전경</a><a href="gallery.html?c=room">객실</a><a href="gallery.html?c=enjoy">즐길 거리</a><a href="gallery.html?c=video" data-vid hidden>영상</a></div></div>
+    <a href="index.html#guide">GUIDE</a>
+    <a href="index.html#reviews">REVIEW</a>
+    <a href="index.html#visit">LOCATION</a>
+    <a class="nav-only" data-go="전화" href="#">전화하기</a>
+    <a class="nav-only" data-ig href="#">인스타그램</a>
+  </nav>
+  <a class="btn clay hd-cta" href="contact.html">RESERVATION</a>
+  <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main>
+<section class="page">
+  <div>
+    <p class="crumb"><a href="index.html#home">처음</a> / 갤러리</p>
+    <p class="label" style="margin-top:22px">GALLERY</p>
+    <h1>사진으로 먼저 둘러보세요</h1>
+    <p class="page-lead">사진을 누르면 크게 보여요.</p>
+  </div>
+  <nav class="gtabs" id="gtabs" aria-label="갤러리 나눠 보기"></nav>
+  <div class="ggrid" id="ggrid"></div>
+  <div class="gvid" id="gvid" hidden></div>
+  <p class="note">시안 예시 사진이에요. 실제 홈페이지에는 사장님 펜션 사진이 들어갑니다.</p>
+</section>
+</main>
+
+<footer>
+  <div class="f-in">
+    <p class="logo">숲마루 스테이</p>
+    <p class="foot-hours"></p>
+    <p class="f-small">대표 <span data-set="대표">[대표 이름]</span> · 사업자등록번호 <span data-set="사업자번호">[000-00-00000]</span><span class="f-reg"> · 신고번호 <span data-set="신고번호" data-hide=".f-reg">[민박·숙박업 신고번호]</span></span><br><span data-set="주소" data-hide="span">[주소]</span></p>
+    <p class="f-small"><a href="privacy.html">개인정보처리방침</a><a data-ig href="#">인스타그램</a></p>
+  </div>
+</footer>
+
+<div class="quick">
+  <a data-go="전화" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a>
+  <a data-go="문자" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>문자</a>
+  <a data-go="카톡" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6l-1 3.6 4.1-2.7c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-7s-4-7-9-7"/></svg>카톡</a>
+  <a class="q-main" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>예약 문의</a>
+</div>
+
+<script src="객실.js?v=3"></script>
+<script src="cases.js?v=1"></script>
+<script src="site.js?v=2"></script>
+<script src="fields.js?v=2"></script>
+<script src="fix.js?v=7"></script>
+<script src="stay.js?v=2"></script>
+<script>
+// 갤러리: 전경(객실.js 의 전경) + 객실 사진 + 즐길 거리 사진을 한곳에 모은다. 사장님이 객실·즐길 거리 사진을 바꾸면 여기도 같이 바뀐다
+const 칸들 = [['all', '전체'], ['view', '전경'], ['room', '객실'], ['enjoy', '즐길 거리'], ['video', '영상']];
+let 지금칸 = new URLSearchParams(location.search).get('c') || 'all';
+function 모으기() {
+  const 줄 = [];
+  (typeof 전경 !== 'undefined' ? 전경 : []).forEach(x => { if (x.사진) 줄.push({칸: 'view', 사진: x.사진, 글: x.글 || ''}); });
+  객실.forEach(방 => 방사진(방).forEach(주소 => 줄.push({칸: 'room', 사진: 주소, 글: 방.이름})));
+  시설.forEach(x => { if (x.사진) 줄.push({칸: 'enjoy', 사진: x.사진, 글: x.이름}); });
+  return 줄;
+}
+function 그리기() {
+  const 모두 = 모으기(), 영상들 = (typeof 영상 !== 'undefined' ? 영상 : []).filter(x => x.파일);
+  const 있는칸 = 칸들.filter(([키]) => 키 === 'all' || (키 === 'video' ? 영상들.length : 모두.some(x => x.칸 === 키)));
+  if (!있는칸.some(([키]) => 키 === 지금칸)) 지금칸 = 'all';
+  const 탭 = document.getElementById('gtabs'), 판 = document.getElementById('ggrid'), 영상판 = document.getElementById('gvid');
+  탭.textContent = '';
+  있는칸.forEach(([키, 이름]) => {
+    const a = 만들기('a', 키 === 지금칸 ? 'on' : '', 이름); a.href = 'gallery.html' + (키 === 'all' ? '' : '?c=' + 키);
+    if (키 === 지금칸) a.setAttribute('aria-current', 'page');
+    a.addEventListener('click', e => { e.preventDefault(); 지금칸 = 키; history.replaceState(null, '', a.href); 그리기(); });
+    탭.append(a);
+  });
+  const 영상인가 = 지금칸 === 'video'; 판.hidden = 영상인가; 영상판.hidden = !영상인가; 판.textContent = ''; 영상판.textContent = '';
+  if (영상인가) {
+    영상들.forEach(x => {
+      const 칸 = 만들기('figure'), v = document.createElement('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; if (x.그림) v.poster = x.그림; v.src = x.파일;
+      칸.append(v); if (x.제목) 칸.append(만들기('p', '', x.제목)); 영상판.append(칸);
+    });
+    return;
+  }
+  const 보일 = 모두.filter(x => 지금칸 === 'all' || x.칸 === 지금칸), 주소들 = 보일.map(x => x.사진), 글들 = 보일.map(x => x.글);
+  보일.forEach((x, i) => {
+    const b = 만들기('button'); b.type = 'button'; b.setAttribute('aria-label', (x.글 || '사진') + ' 크게 보기');
+    b.append(그림(x.사진, x.글 || 설정.상호 + ' 사진', i < 3)); if (x.글) b.append(만들기('span', '', x.글));
+    b.addEventListener('click', () => 크게(주소들, i, 설정.상호, 글들)); 판.append(b);
+  });
+}
+그리기(); addEventListener('자료고침', 그리기);
+</script>
+</body>
+</html>

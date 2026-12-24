@@ -6,8 +6,8 @@
 <title>숲마루 스테이</title>
 <meta name="description" content="잣나무 숲 속 독채 네 채. 객실마다 탕이나 마당이 따로 있고, 계곡까지 걸어서 3분입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="stay.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="stay.css?v=4">
 <link rel="stylesheet" href="fix.css?v=2">
 </head>
 <body>
@@ -19,6 +19,7 @@
     <a href="#rooms">ROOMS</a>
     <a href="#price">PRICE</a>
     <a href="#enjoy">SPECIAL</a>
+    <div class="nav-drop"><a href="gallery.html">GALLERY</a><div class="drop"><a href="gallery.html?c=view">전경</a><a href="gallery.html?c=room">객실</a><a href="gallery.html?c=enjoy">즐길 거리</a><a href="gallery.html?c=video" data-vid hidden>영상</a></div></div>
     <a href="#guide">GUIDE</a>
     <a href="#reviews">REVIEW</a>
     <a href="#visit">LOCATION</a>
@@ -47,6 +48,7 @@
   <button class="hero-arrow prev" type="button" aria-label="앞 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 4l-8 8 8 8"/></svg></button>
   <button class="hero-arrow next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 4l8 8-8 8"/></svg></button>
   <div class="hero-dots" id="hero-dots"></div>
+  <a class="hero-go" href="#about" aria-label="아래로 내려가기">SCROLL</a>
 </section>
 
 <section id="about" class="block about">
@@ -226,12 +228,12 @@
   <a class="q-main" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>예약 문의</a>
 </div>
 
-<script src="객실.js?v=1"></script>
+<script src="객실.js?v=3"></script>
 <script src="cases.js?v=1"></script>
-<script src="site.js?v=1"></script>
+<script src="site.js?v=2"></script>
 <script src="fields.js?v=2"></script>
 <script src="fix.js?v=7"></script>
-<script src="stay.js?v=1"></script>
+<script src="stay.js?v=2"></script>
 <script>
 const $ = s => document.querySelector(s);
 // 사장님이 객실·값·안내를 고치면(fix.js) 아래 그리기들을 다시 부른다
@@ -252,6 +254,13 @@ $('#picked-x').addEventListener('click', () => { 고름지우기(); 폼.입실.v
   장.forEach((_, k) => { const b = 만들기('button', k ? '' : 'on'); b.type = 'button'; b.setAttribute('aria-label', '사진 ' + (k + 1)); b.addEventListener('click', () => 보이기(k)); 점칸.append(b); });
   $('.hero-arrow.prev').addEventListener('click', () => 보이기(지금 - 1)); $('.hero-arrow.next').addEventListener('click', () => 보이기(지금 + 1));
   if (장.length > 1) 보이기(0); else { 점칸.hidden = true; document.querySelectorAll('.hero-arrow').forEach(x => x.hidden = true); }
+  // 첫 화면 영상(객실.js 의 영상 가운데 첫화면:true 인 것): 틀 수 있을 때만 사진 위에 깔린다. 데이터를 아끼는 폰과 움직임을 줄여 둔 기기는 사진 그대로
+  const 첫영상 = (typeof 영상 !== 'undefined' ? 영상 : []).find(x => x.첫화면 && x.파일);
+  if (첫영상 && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('playing', () => { $('.hero').classList.add('vid'); clearInterval(때); }, {once: true});
+    v.src = 첫영상.파일; $('.hero-pic').append(v); v.play().catch(() => {});
+  }
 }
 
 // 객실
@@ -259,8 +268,20 @@ function 객실그리기() {
   const 자리 = $('#room-list'), g = 고름읽기(), 글 = 고른글(); 자리.textContent = '';
   $('#picked').hidden = !글; $('#picked-t').textContent = 글;
   객실.forEach((방, i) => {
-    const a = 만들기('article', 'room'), ph = 만들기('a', 'ph'), t = 만들기('div', 'room-txt'), 주소 = 'room.html?id=' + encodeURIComponent(방.키 || 방.이름);
-    ph.href = 주소; if (방.사진) ph.append(그림(방.사진, 방.이름 + ' 객실', i === 0)); ph.append(만들기('span', 'ph-more', '사진 ' + 방사진(방).length + '장'));
+    const a = 만들기('article', 'room'), ph = 만들기('div', 'ph shots'), 길 = 만들기('a', 'shots-a'), t = 만들기('div', 'room-txt'), 주소 = 'room.html?id=' + encodeURIComponent(방.키 || 방.이름), 장들 = 방사진(방);
+    길.href = 주소; 길.setAttribute('aria-label', 방.이름 + ' 자세히 보기');
+    장들.forEach((s, k) => { const im = 그림(s, 방.이름 + ' 객실 사진 ' + (k + 1), i === 0 && k === 0); if (!k) im.className = 'on'; 길.append(im); }); ph.append(길);
+    if (장들.length > 1) {
+      const 수 = 만들기('span', 'ph-more', '1 / ' + 장들.length); let 지금 = 0;
+      const 넘김 = d => { 지금 = (지금 + d + 장들.length) % 장들.length; [...길.children].forEach((x, k) => x.classList.toggle('on', k === 지금)); 수.textContent = (지금 + 1) + ' / ' + 장들.length; };
+      [['prev', -1, '앞 사진', 'M15 5l-7 7 7 7'], ['next', 1, '다음 사진', 'M9 5l7 7-7 7']].forEach(([꼴, d, 말, 선]) => {
+        const b = 만들기('button', 'shot-b ' + 꼴); b.type = 'button'; b.setAttribute('aria-label', 방.이름 + ' ' + 말);
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.5'); path.setAttribute('d', 선); svg.append(path);
+        b.append(svg); b.addEventListener('click', () => 넘김(d)); ph.append(b);
+      });
+      ph.append(수);
+    }
     t.append(만들기('p', 'room-no', 'ROOM ' + String(i + 1).padStart(2, '0')), 만들기('p', 'room-kind', 방.꼴), 만들기('h3', '', 방.이름), 만들기('p', 'room-one', 방.한줄));
     const 표 = 만들기('dl', 'spec');
     [['넓이', 방.평], ['인원', 인원글(방)], ['침대', 방.침대], ['욕실', 방.욕실]].filter(x => x[1]).forEach(([k, v]) => { const d = 만들기('div'); d.append(만들기('dt', '', k), 만들기('dd', '', v)); 표.append(d); });

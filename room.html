@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>객실 — 숲마루 스테이</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="stay.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="stay.css?v=4">
 <link rel="stylesheet" href="fix.css?v=2">
 </head>
 <body class="sub">
@@ -18,6 +18,7 @@
     <a href="index.html#rooms">ROOMS</a>
     <a href="index.html#price">PRICE</a>
     <a href="index.html#enjoy">SPECIAL</a>
+    <div class="nav-drop"><a href="gallery.html">GALLERY</a><div class="drop"><a href="gallery.html?c=view">전경</a><a href="gallery.html?c=room">객실</a><a href="gallery.html?c=enjoy">즐길 거리</a><a href="gallery.html?c=video" data-vid hidden>영상</a></div></div>
     <a href="index.html#guide">GUIDE</a>
     <a href="index.html#reviews">REVIEW</a>
     <a href="index.html#visit">LOCATION</a>
@@ -46,12 +47,12 @@
   <a class="q-main" id="q-ask" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>예약 문의</a>
 </div>
 
-<script src="객실.js?v=1"></script>
+<script src="객실.js?v=3"></script>
 <script src="cases.js?v=1"></script>
-<script src="site.js?v=1"></script>
+<script src="site.js?v=2"></script>
 <script src="fields.js?v=2"></script>
 <script src="fix.js?v=7"></script>
-<script src="stay.js?v=1"></script>
+<script src="stay.js?v=2"></script>
 <script>
 const 찾는 = new URLSearchParams(location.search).get('id') || '', 자리 = document.getElementById('rm');
 function 그리기() {
@@ -111,17 +112,6 @@ function 그리기() {
     다른.append(만들기('h2', '', '다른 집도 보세요'), 목록);
   }
   s.append(머리, 모음, 몸, 다른); 자리.append(s);
-}
-// 사진 크게 보기
-function 크게(사진, 처음, 이름) {
-  let i = 처음; const 판 = 만들기('div', 'zoom'), img = document.createElement('img'), 글 = 만들기('p', 'z-c');
-  const 단추 = (꼴, 글자, 말, 일) => { const b = 만들기('button', 꼴, 글자); b.type = 'button'; b.setAttribute('aria-label', 말); b.addEventListener('click', e => { e.stopPropagation(); 일(); }); return b; };
-  const 보기 = () => { img.src = 사진[i]; img.alt = 이름 + ' 사진 ' + (i + 1); 글.textContent = (i + 1) + ' / ' + 사진.length; };
-  const 닫기 = () => { 판.remove(); removeEventListener('keydown', 키); }, 옮기기 = n => { i = (i + n + 사진.length) % 사진.length; 보기(); };
-  const 키 = e => { if (e.key === 'Escape') 닫기(); if (e.key === 'ArrowLeft') 옮기기(-1); if (e.key === 'ArrowRight') 옮기기(1); };
-  판.setAttribute('role', 'dialog'); 판.setAttribute('aria-label', 이름 + ' 사진'); 판.addEventListener('click', 닫기); addEventListener('keydown', 키);
-  판.append(img, 글, 단추('z-x', '×', '닫기', 닫기)); if (사진.length > 1) 판.append(단추('z-p', '‹', '앞 사진', () => 옮기기(-1)), 단추('z-n', '›', '다음 사진', () => 옮기기(1)));
-  보기(); document.body.append(판); 판.querySelector('.z-x').focus();
 }
 그리기(); addEventListener('자료고침', 그리기);
 </script>

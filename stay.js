@@ -16,3 +16,14 @@ function 고름채우기(폼) {
   폼.인원.textContent = ''; for (let n = 1; n <= 가장; n++) 폼.인원.add(new Option(n + '명', n));
   폼.인원.value = Math.min(g.인원, 가장);
 }
+// 사진 크게 보기: 객실 자세히와 갤러리가 같이 쓴다. 글들이 있으면 사진마다 아래에 그 글이 보인다
+function 크게(사진, 처음, 이름, 글들) {
+  let i = 처음; const 판 = 만들기('div', 'zoom'), img = document.createElement('img'), 글 = 만들기('p', 'z-c');
+  const 단추 = (꼴, 글자, 말, 일) => { const b = 만들기('button', 꼴, 글자); b.type = 'button'; b.setAttribute('aria-label', 말); b.addEventListener('click', e => { e.stopPropagation(); 일(); }); return b; };
+  const 보기 = () => { img.src = 사진[i]; img.alt = (글들 && 글들[i]) || 이름 + ' 사진 ' + (i + 1); 글.textContent = (글들 && 글들[i] ? 글들[i] + '  ·  ' : '') + (i + 1) + ' / ' + 사진.length; };
+  const 닫기 = () => { 판.remove(); removeEventListener('keydown', 키); }, 옮기기 = n => { i = (i + n + 사진.length) % 사진.length; 보기(); };
+  const 키 = e => { if (e.key === 'Escape') 닫기(); if (e.key === 'ArrowLeft') 옮기기(-1); if (e.key === 'ArrowRight') 옮기기(1); };
+  판.setAttribute('role', 'dialog'); 판.setAttribute('aria-label', 이름 + ' 사진'); 판.addEventListener('click', 닫기); addEventListener('keydown', 키);
+  판.append(img, 글, 단추('z-x', '×', '닫기', 닫기)); if (사진.length > 1) 판.append(단추('z-p', '‹', '앞 사진', () => 옮기기(-1)), 단추('z-n', '›', '다음 사진', () => 옮기기(1)));
+  보기(); document.body.append(판); 판.querySelector('.z-x').focus();
+}
