@@ -6,7 +6,7 @@
 <title>객실 — 숲마루 스테이</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="stay.css?v=4">
+<link rel="stylesheet" href="stay.css?v=5">
 <link rel="stylesheet" href="fix.css?v=2">
 </head>
 <body class="sub">
@@ -47,10 +47,10 @@
   <a class="q-main" id="q-ask" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>예약 문의</a>
 </div>
 
-<script src="객실.js?v=3"></script>
+<script src="객실.js?v=4"></script>
 <script src="cases.js?v=1"></script>
 <script src="site.js?v=2"></script>
-<script src="fields.js?v=2"></script>
+<script src="fields.js?v=3"></script>
 <script src="fix.js?v=7"></script>
 <script src="stay.js?v=2"></script>
 <script>
@@ -66,7 +66,7 @@ function 그리기() {
   const s = 만들기('section', 'page'), 길 = 만들기('p', 'crumb'), 홈 = 만들기('a', '', '객실'); 홈.href = 'index.html#rooms'; 길.append(홈, ' / ' + 방.이름);
   const 머리 = 만들기('div'); 머리.append(길, 만들기('p', 'room-kind', 방.꼴), 만들기('h1', '', 방.이름)); 머리.querySelector('.room-kind').style.marginTop = '18px';
   // 사진: 누르면 크게
-  const 사진 = 방사진(방), 모음 = 만들기('div', 'gal n' + Math.min(3, 사진.length));
+  const 사진 = 방사진(방), 모음 = 만들기('div', 'gal n' + Math.min(5, 사진.length));
   사진.forEach((주소, i) => { const b = 만들기('button', 'ph'); b.type = 'button'; b.setAttribute('aria-label', 방.이름 + ' 사진 ' + (i + 1) + ' 크게 보기'); b.append(그림(주소, 방.이름 + ' 사진 ' + (i + 1), i === 0)); b.addEventListener('click', () => 크게(사진, i, 방.이름)); 모음.append(b); });
   // 왼쪽: 글·갖춘 것·요금
   const 몸 = 만들기('div', 'rm'), 왼 = 만들기('div');
