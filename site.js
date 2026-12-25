@@ -111,3 +111,5 @@ function 정보채우기() {
 
 // 갤러리 아래 메뉴의 '영상': 영상이 있을 때만 보인다(객실.js 의 영상)
 document.querySelectorAll('[data-vid]').forEach(a => { a.hidden = !(typeof 영상 !== 'undefined' && 영상.some(x => x.파일)); });
+// 후기 칸은 지금 숨김(12-25): 문의 쪽 같은 딸린 쪽 메뉴에서도 뺀다. 다시 켜려면 이 줄을 지운다
+if (!document.getElementById('reviews')) document.querySelectorAll('a[href$="#reviews"]').forEach(a => a.style.display = 'none');

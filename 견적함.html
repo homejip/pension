@@ -616,7 +616,7 @@ async function 올리기열기() {
 function 올리기그리기() {
   const 안 = $('up'); 안.replaceChildren();
   if (쓰는중) return 안.append(올리기칸());
-  ['사례', '후기'].forEach(종류 => {
+  ['사례', '후기'].filter(종류 => !함.올리기[종류].숨김).forEach(종류 => {
     const 뜻 = 함.올리기[종류], 목록 = 올림[종류], s = 만들기('section', null, 'up-s'), h = 만들기('div', null, 'up-h'), 새 = 만들기('button', '＋ ' + 뜻.하나 + ' 올리기', 'up-new');
     새.type = 'button'; 새.onclick = () => 올리기쓰기(종류);
     h.append(만들기('h2', 뜻.이름), 새); s.append(h);

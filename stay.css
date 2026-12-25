@@ -610,3 +610,5 @@ h1,h2,.serif{font-weight:500;letter-spacing:-.01em}
   .ggrid span{opacity:1;font-size:12.5px;padding:24px 10px 9px}
 }
 @media (prefers-reduced-motion:reduce){.hero-pic img,.hero-go::after{animation:none}}
+/* 큰 모니터(12-25 사용자 "요즘은 모니터가 다 큰데"): 윗줄 로고·메뉴가 양 끝으로 벌어지지 않게 */
+@media (min-width:1600px){.hd{padding:0 calc((100vw - 1480px)/2)}}
